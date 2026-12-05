@@ -19,8 +19,12 @@ public class NotificationService {
     }
 
     public void recordRestNotification(NotificationRequest request) {
+        recordNotification(request, "REST");
+    }
+
+    public void recordNotification(NotificationRequest request, String channel) {
         Notification notification = new Notification(null, request.travelRequestId(), request.oldStatus(),
-                request.newStatus(), Instant.now(), "REST");
+                request.newStatus(), Instant.now(), channel);
         notificationRepository.insert(notification);
     }
 

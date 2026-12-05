@@ -5,12 +5,19 @@ services:
       - "127.0.0.1:8081:8081"
     environment:
       MONGODB_URI: mongodb://mongo:27017/notifications
+      KAFKA_BOOTSTRAP_SERVERS: kafka-1:9090,kafka-2:9090,kafka-3:9090
+      RABBITMQ_HOST: rabbitmq
+    networks:
+      - default
+      - messaging
     depends_on:
       mongo:
         condition: service_healthy
 
   mongo:
     image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -21,3 +28,8 @@ services:
 
 volumes:
   mongo_data:
+
+networks:
+  messaging:
+    name: senla-messaging
+    external: true
