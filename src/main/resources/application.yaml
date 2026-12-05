@@ -6,3 +6,20 @@ spring:
     name: notification-service
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017/notifications}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USERNAME:travel}
+    password: ${RABBITMQ_PASSWORD:travel}
+    listener:
+      simple:
+        default-requeue-rejected: false
