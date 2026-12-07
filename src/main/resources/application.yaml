@@ -13,9 +13,6 @@ spring:
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     username: ${RABBITMQ_USERNAME:travel}
@@ -23,3 +20,9 @@ spring:
     listener:
       simple:
         default-requeue-rejected: false
+
+notification:
+  kafka:
+    topic: ${KAFKA_STATUS_TOPIC:travel-status-changed}
+    partitions: ${KAFKA_STATUS_PARTITIONS:1}
+    replicas: ${KAFKA_STATUS_REPLICAS:1}

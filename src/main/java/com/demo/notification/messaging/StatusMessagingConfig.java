@@ -5,6 +5,7 @@ import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Declarables;
 import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.core.Queue;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
@@ -12,14 +13,16 @@ import org.springframework.kafka.config.TopicBuilder;
 @Configuration(proxyBeanMethods = false)
 public class StatusMessagingConfig {
 
-    public static final String TOPIC = "travel-status-changed";
     public static final String EXCHANGE = "travel.exchange";
     public static final String ROUTING_KEY = "status.updated";
     public static final String QUEUE = "travel.status.updated";
 
     @Bean
-    NewTopic travelStatusTopic() {
-        return TopicBuilder.name(TOPIC).partitions(1).replicas(1).build();
+    NewTopic travelStatusTopic(
+            @Value("${notification.kafka.topic}") String topic,
+            @Value("${notification.kafka.partitions}") int partitions,
+            @Value("${notification.kafka.replicas}") int replicas) {
+        return TopicBuilder.name(topic).partitions(partitions).replicas(replicas).build();
     }
 
     @Bean
