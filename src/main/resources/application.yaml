@@ -6,6 +6,9 @@ spring:
     name: notification-service
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017/notifications}
+  data:
+    mongodb:
+      auto-index-creation: true
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
@@ -24,5 +27,10 @@ spring:
 notification:
   kafka:
     topic: ${KAFKA_STATUS_TOPIC:travel-status-changed}
-    partitions: ${KAFKA_STATUS_PARTITIONS:1}
-    replicas: ${KAFKA_STATUS_REPLICAS:1}
+    partitions: ${KAFKA_STATUS_PARTITIONS:3}
+    replicas: ${KAFKA_STATUS_REPLICAS:3}
+    min-in-sync-replicas: ${KAFKA_STATUS_MIN_IN_SYNC_REPLICAS:2}
+  rabbit:
+    exchange: travel.exchange
+    routing-key: status.updated
+    queue: travel.status.updated

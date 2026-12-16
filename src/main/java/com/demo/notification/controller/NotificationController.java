@@ -29,7 +29,7 @@ public class NotificationController {
     @PostMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void receive(@Valid @RequestBody NotificationRequest request) {
-        notificationService.recordRestNotification(request);
+        notificationService.recordNotification(request, "REST");
     }
 
     @GetMapping("/{travelRequestId}")
