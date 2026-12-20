@@ -28,24 +28,13 @@ public class NotificationService {
 
     public void recordNotification(@Valid NotificationRequest request, String channel) {
         String id = request.eventId().toString();
-        if (hasLegacyNotification(id)) {
-            log.debug("Ignoring previously stored notification {}", id);
-            return;
-        }
-
         Notification notification = new Notification(id, request.travelRequestId(), request.oldStatus(),
                 request.newStatus(), Instant.now(), channel);
         try {
             notificationRepository.insert(notification);
         } catch (DuplicateKeyException exception) {
-            log.debug("Ignoring duplicate notification {} from {}", id, channel);
+            log.warn("Ignoring duplicate notification {} from {}", id, channel);
         }
-    }
-
-    private boolean hasLegacyNotification(String eventId) {
-        // Older documents used the channel as part of the MongoDB identifier.
-        return notificationRepository.existsByIdIn(List.of(
-                "REST:event:" + eventId, "KAFKA:event:" + eventId, "RABBITMQ:event:" + eventId));
     }
 
     public List<NotificationResponse> findByTravelRequestId(Long travelRequestId) {

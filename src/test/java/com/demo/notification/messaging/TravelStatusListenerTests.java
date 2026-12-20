@@ -24,7 +24,6 @@ import org.testcontainers.mongodb.MongoDBContainer;
 import org.testcontainers.rabbitmq.RabbitMQContainer;
 
 import java.time.Duration;
-import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -108,21 +107,6 @@ class TravelStatusListenerTests {
         assertThatThrownBy(() -> postNotification(message))
                 .isInstanceOf(HttpClientErrorException.BadRequest.class);
         assertThat(notificationRepository.findByTravelRequestIdOrderByNotificationSentAtDescIdDesc(45L)).isEmpty();
-    }
-
-    @Test
-    void ignoresEventsAlreadyStoredWithChannelPrefix() {
-        var existing = new Notification("KAFKA:event:a4d483e3-75ec-4d7a-89bb-65839af792e8", 44L,
-                "DRAFT", "SUBMITTED", Instant.now(), "KAFKA");
-        notificationRepository.insert(existing);
-
-        postNotification("""
-                {"travelRequestId":44,"oldStatus":"DRAFT","newStatus":"SUBMITTED",
-                 "eventId":"a4d483e3-75ec-4d7a-89bb-65839af792e8"}
-                """);
-
-        assertThat(notificationRepository.findByTravelRequestIdOrderByNotificationSentAtDescIdDesc(44L))
-                .extracting(Notification::id).containsExactly(existing.id());
     }
 
     private void postNotification(String message) {

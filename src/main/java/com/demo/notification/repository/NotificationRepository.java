@@ -7,7 +7,5 @@ import java.util.List;
 
 public interface NotificationRepository extends MongoRepository<Notification, String> {
 
-    boolean existsByIdIn(List<String> ids);
-
     List<Notification> findByTravelRequestIdOrderByNotificationSentAtDescIdDesc(Long travelRequestId);
 }
