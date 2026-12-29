@@ -6,3 +6,31 @@ spring:
     name: notification-service
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017/notifications}
+  data:
+    mongodb:
+      auto-index-creation: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USERNAME:travel}
+    password: ${RABBITMQ_PASSWORD:travel}
+    listener:
+      simple:
+        default-requeue-rejected: false
+
+notification:
+  kafka:
+    topic: ${KAFKA_STATUS_TOPIC:travel-status-changed}
+    partitions: ${KAFKA_STATUS_PARTITIONS:3}
+    replicas: ${KAFKA_STATUS_REPLICAS:3}
+    min-in-sync-replicas: ${KAFKA_STATUS_MIN_IN_SYNC_REPLICAS:2}
+  rabbit:
+    exchange: travel.exchange
+    routing-key: status.updated
+    queue: travel.status.updated

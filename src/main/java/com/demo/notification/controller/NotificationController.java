@@ -17,9 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/notifications")
+@RequestMapping({"/api/notifications", "/api/v1/notifications"})
 public class NotificationController {
-
     private final NotificationService notificationService;
 
     public NotificationController(NotificationService notificationService) {
@@ -29,7 +28,7 @@ public class NotificationController {
     @PostMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void receive(@Valid @RequestBody NotificationRequest request) {
-        notificationService.recordRestNotification(request);
+        notificationService.recordNotification(request, "REST");
     }
 
     @GetMapping("/{travelRequestId}")
